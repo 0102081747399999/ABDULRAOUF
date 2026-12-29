@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رؤوف ستور | Raouf Store — خواتم فضة وذهب فاخرة</title>
+  <meta name="description" content="رؤوف ستور: خواتم رجالي فاخرة من الفضة الثقيلة عيار 925 و950 و999 والذهب عيار 18 و21 و24، وخواتم المهن للمحامين والأطباء والرياضيين، مع خواتم حريمي منتقاة.">
+  <meta name="theme-color" content="#0E1A2B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230E1A2B'/%3E%3Cpath d='M20 26l6-8h12l6 8-12 20z' fill='none' stroke='%23C6A15B' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- ============ Header ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="رؤوف ستور — الرئيسية">
+        <span class="brand-mark"><span class="icon">diamond</span></span>
+        <span>
+          <span class="brand-name">رؤوف ستور</span>
+          <span class="brand-sub">Raouf Store</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#top">الرئيسية</a>
+        <a href="#catalog" data-nav-filter="gender:men,metal:silver">خواتم فضة رجالي</a>
+        <a href="#professions">خواتم المهن</a>
+        <a href="#catalog" data-nav-filter="metal:gold">خواتم ذهب</a>
+        <a href="#catalog" data-nav-filter="gender:women">حريمي</a>
+        <a href="#karats">العيارات</a>
+        <a href="#reviews">تقييمات العملاء</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" aria-label="البحث" aria-expanded="false" aria-controls="search-bar"><span class="icon">search</span></button>
+        <button class="icon-btn" id="cart-open" aria-label="السلة">
+          <span class="icon">shopping_bag</span>
+          <span class="badge-count" id="cart-count" hidden>0</span>
+        </button>
+        <a href="admin.html" class="btn btn-gold btn-sm admin-link" aria-label="لوحة التحكم"><span class="icon">dashboard</span><span>لوحة التحكم</span></a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav"><span class="icon">menu</span></button>
+      </div>
+    </div>
+    <div class="search-bar" id="search-bar" hidden>
+      <form class="container" id="search-form" role="search">
+        <label for="search-input" class="sr-only">ابحث عن خاتم</label>
+        <input id="search-input" type="search" placeholder="ابحث باسم الخاتم أو الحجر أو المهنة… مثال: فيروز، ميزان، ذهب 21" autocomplete="off">
+        <button class="btn btn-gold" type="submit">بحث</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-tag"><span class="icon" style="font-size:18px">verified</span> فضة ثقيلة 925 / 950 / 999 — ذهب 18 / 21 / 24</span>
+          <h1>فخامة تليق بمكانتك..<span class="line2">خواتم رؤوف ستور</span></h1>
+          <p class="hero-desc">تشكيلة حصرية من أرقى خواتم الفضة الثقيلة والذهب، مصاغة بدقة لتناسب المحامين والأطباء والرياضيين.</p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-gold"><span class="icon">arrow_downward</span> تصفح التشكيلة</a>
+            <a href="#" class="btn btn-wa" id="hero-wa" target="_blank" rel="noopener">
+              <span class="icon">chat</span> واتساب: <span class="num store-phone">01023403147</span>
+            </a>
+          </div>
+          <div class="hero-facts">
+            <div><b class="num">925 / 950 / 999</b><span>فضة إسترليني وصافية</span></div>
+            <div><b class="num">18 / 21 / 24</b><span>ذهب مدموغ بفاتورة</span></div>
+            <div><b>نقش مخصص</b><span>أسماء ورموز المهن</span></div>
+          </div>
+        </div>
+        <figure class="hero-media" style="margin:0">
+          <img src="assets/img/hero.jpg" alt="خواتم فضة رجالي ثقيلة مرصعة بالفيروز والأونيكس على قماش مخملي كحلي" width="1376" height="768" fetchpriority="high">
+          <figcaption><b>فضة 925</b> بأحجار فيروز وأونيكس طبيعية</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Professions ============ -->
+    <section class="section" id="professions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">إصدارات حصرية</span>
+            <h2>خواتم أصحاب المهن والمكانة</h2>
+          </div>
+          <p>تصميمات ثقيلة بنقوش تعبّر عن مهنتك، تُصاغ بالفضة 925 أو 950 أو بالذهب حسب طلبك.</p>
+        </div>
+        <div class="prof-grid">
+          <button class="prof-card" data-occasion="lawyer" type="button">
+            <div class="prof-card-top">
+              <div><h3>مجموعة المحامي</h3><small>هيبة وميزان العدالة</small></div>
+              <span class="icon-circle"><span class="icon">balance</span></span>
+            </div>
+            <div class="prof-img"><img src="assets/img/lawyer.jpg" alt="خاتم فضة بنقش ميزان العدالة للمحامين" loading="lazy"></div>
+            <p>خواتم فضة ثقيلة بنقش الميزان ورموز القانون، مع إمكانية حفر الاسم من الداخل.</p>
+            <span class="prof-link">عرض خواتم المحامين <span class="icon" style="font-size:18px">arrow_back</span></span>
+          </button>
+          <button class="prof-card olive" data-occasion="doctor" type="button">
+            <div class="prof-card-top">
+              <div><h3>مجموعة الطبيب</h3><small>دقة وأناقة طبية</small></div>
+              <span class="icon-circle"><span class="icon">stethoscope</span></span>
+            </div>
+            <div class="prof-img"><img src="assets/img/doctor.jpg" alt="خاتم فضة بنقش السماعة الطبية للأطباء" loading="lazy"></div>
+            <p>صياغة راقية بشعار الطب والسماعة ونبض القلب من الفضة عيار 950 أو الذهب.</p>
+            <span class="prof-link">عرض خواتم الأطباء <span class="icon" style="font-size:18px">arrow_back</span></span>
+          </button>
+          <button class="prof-card" data-occasion="football" type="button">
+            <div class="prof-card-top">
+              <div><h3>مجموعة الرياضي</h3><small>شغف وتميّز في الملاعب</small></div>
+              <span class="icon-circle"><span class="icon">sports_soccer</span></span>
+            </div>
+            <div class="prof-img"><img src="assets/img/football.jpg" alt="خاتم البطولة بدرع رياضي وكرة قدم" loading="lazy"></div>
+            <p>خواتم البطولة بدرع رياضي ونقش كرة القدم بتفاصيل مؤكسدة بارزة.</p>
+            <span class="prof-link">عرض خواتم لاعبي الكرة <span class="icon" style="font-size:18px">arrow_back</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Catalog ============ -->
+    <section class="section section-alt" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>التشكيلة الكاملة</h2>
+            <p>اختر الفئة أو العيار أو المهنة، ويمكنك الجمع بين أكثر من فلتر.</p>
+          </div>
+        </div>
+
+        <div class="catalog-tools">
+          <div class="chip-row" id="chips" role="toolbar" aria-label="تصفية الخواتم">
+            <button class="chip" type="button" data-group="all" aria-pressed="true">الكل</button>
+            <span class="chip-sep" aria-hidden="true"></span>
+            <button class="chip" type="button" data-group="gender" data-value="men" aria-pressed="false">رجالي</button>
+            <button class="chip" type="button" data-group="gender" data-value="women" aria-pressed="false">حريمي</button>
+            <span class="chip-sep" aria-hidden="true"></span>
+            <button class="chip" type="button" data-group="karat" data-value="silver:925" aria-pressed="false">فضة 925</button>
+            <button class="chip" type="button" data-group="karat" data-value="silver:950" aria-pressed="false">فضة 950</button>
+            <button class="chip" type="button" data-group="karat" data-value="silver:999" aria-pressed="false">فضة 999</button>
+            <button class="chip chip-gold" type="button" data-group="karat" data-value="gold:18" aria-pressed="false">ذهب 18</button>
+            <button class="chip chip-gold" type="button" data-group="karat" data-value="gold:21" aria-pressed="false">ذهب 21</button>
+            <button class="chip chip-gold" type="button" data-group="karat" data-value="gold:24" aria-pressed="false">ذهب 24</button>
+            <span class="chip-sep" aria-hidden="true"></span>
+            <button class="chip" type="button" data-group="occasion" data-value="lawyer" aria-pressed="false">خواتم المحامين</button>
+            <button class="chip" type="button" data-group="occasion" data-value="doctor" aria-pressed="false">خواتم الأطباء</button>
+            <button class="chip" type="button" data-group="occasion" data-value="football" aria-pressed="false">خواتم لاعبي الكرة</button>
+            <button class="chip" type="button" data-group="occasion" data-value="classic" aria-pressed="false">كلاسيك وتقيلة</button>
+            <button class="chip" type="button" data-group="occasion" data-value="gems" aria-pressed="false">أحجار كريمة</button>
+          </div>
+          <div class="tools-bar">
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span class="result-count" id="result-count" aria-live="polite"></span>
+              <button class="link-btn" type="button" id="clear-filters" hidden>مسح الفلاتر</button>
+            </div>
+            <label class="sr-only" for="sort">ترتيب حسب</label>
+            <select id="sort">
+              <option value="featured">الترتيب: المميز أولاً</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+              <option value="weight-desc">الوزن: الأثقل أولاً</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Karats ============ -->
+    <section class="section" id="karats">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">جودة معتمدة</span>
+            <h2>العيارات المعتمدة في رؤوف ستور</h2>
+          </div>
+          <p>اضغط على أي عيار لعرض الخواتم المتاحة منه.</p>
+        </div>
+        <div class="karat-grid">
+          <div class="karat-card">
+            <h3><span class="icon">workspace_premium</span> عيارات الفضة الفاخرة</h3>
+            <div class="karat-options">
+              <button class="karat-opt" type="button" data-karat="silver:925"><b class="num">925</b><span>إسترليني فاخر</span></button>
+              <button class="karat-opt" type="button" data-karat="silver:950"><b class="num">950</b><span>نقاء مرتفع</span></button>
+              <button class="karat-opt" type="button" data-karat="silver:999"><b class="num">999</b><span>فضة صافية</span></button>
+            </div>
+            <p>كل خواتم الفضة الثقيلة مدموغة ومصاغة بأوزان حقيقية تُبرز النقش والأحجار الكريمة.</p>
+          </div>
+          <div class="karat-card gold">
+            <h3><span class="icon">stars</span> عيارات الذهب المعتمدة</h3>
+            <div class="karat-options">
+              <button class="karat-opt" type="button" data-karat="gold:18"><b>عيار 18</b><span>تصميمات عصرية</span></button>
+              <button class="karat-opt" type="button" data-karat="gold:21"><b>عيار 21</b><span>الذهب الكلاسيكي</span></button>
+              <button class="karat-opt" type="button" data-karat="gold:24"><b>عيار 24</b><span>ذهب صافٍ</span></button>
+            </div>
+            <p>تُسلَّم كل قطعة ذهب بفاتورة رسمية توضح العيار والوزن الدقيق بالجرام.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Reviews ============ -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="reviews-summary">
+          <div>
+            <span class="kicker">ثقة عملائنا</span>
+            <h2>تقييمات وآراء عملاء رؤوف ستور</h2>
+          </div>
+          <div class="score-box">
+            <div class="score-num"><span class="num" id="avg-rating">0.0</span><small>من 5 نجوم</small></div>
+            <div class="score-meta">
+              <span id="avg-stars"></span>
+              <span>إجمالي التقييمات: <b class="num" id="reviews-total">0</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <form class="review-form" id="review-form" novalidate>
+            <h3>أضف تقييمك وكلمتك الحلوة</h3>
+            <p>رأيك يهمنا، ويصل فوراً لإدارة المتجر على واتساب.</p>
+            <div class="field" id="rating-field">
+              <span class="label" id="rating-label">تقييمك بالنجوم <span class="req">*</span></span>
+              <div class="star-input" role="radiogroup" aria-labelledby="rating-label">
+                <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 نجوم">★<span class="sr-only">5 نجوم</span></label>
+                <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 نجوم">★<span class="sr-only">4 نجوم</span></label>
+                <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 نجوم">★<span class="sr-only">3 نجوم</span></label>
+                <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="نجمتان">★<span class="sr-only">نجمتان</span></label>
+                <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="نجمة واحدة">★<span class="sr-only">نجمة واحدة</span></label>
+              </div>
+              <span class="err">اختر عدد النجوم من 1 إلى 5.</span>
+            </div>
+            <div class="field">
+              <label for="rv-name">الاسم <span class="req">*</span></label>
+              <input id="rv-name" name="name" type="text" maxlength="60" placeholder="مثال: أ. كريم عبد الرحمن" autocomplete="name">
+              <span class="err">اكتب اسمك (حرفان على الأقل).</span>
+            </div>
+            <div class="field">
+              <label for="rv-comment">قول لنا كلمة حلوة <span class="req">*</span></label>
+              <textarea id="rv-comment" name="comment" maxlength="600" placeholder="شاركنا تجربتك مع خامة الخاتم والتعامل…"></textarea>
+              <span class="err">اكتب تعليقك (حرفان على الأقل).</span>
+            </div>
+            <button class="btn btn-navy btn-block" type="submit" id="review-submit"><span class="icon">send</span> إرسال التقييم</button>
+          </form>
+
+          <div class="reviews-list" id="reviews-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="#top" class="brand">
+            <span class="brand-mark"><span class="icon">diamond</span></span>
+            <span><span class="brand-name">رؤوف ستور</span><span class="brand-sub">Raouf Store</span></span>
+          </a>
+          <p>متخصصون في خواتم الفضة الثقيلة 925 / 950 / 999 والذهب 18 / 21 / 24، وخواتم المهن بنقش حسب الطلب.</p>
+        </div>
+        <div>
+          <h4>تسوّق</h4>
+          <ul>
+            <li><a href="#catalog" data-nav-filter="gender:men,metal:silver">خواتم فضة رجالي</a></li>
+            <li><a href="#catalog" data-nav-filter="metal:gold">خواتم ذهب</a></li>
+            <li><a href="#catalog" data-nav-filter="gender:women">خواتم حريمي</a></li>
+            <li><a href="#professions">خواتم المهن</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <ul>
+            <li><a href="#" class="store-wa-link" target="_blank" rel="noopener">واتساب الطلبات: <span class="num store-phone">01023403147</span></a></li>
+            <li><a href="#reviews">تقييمات العملاء</a></li>
+            <li><a href="admin.html">دخول لوحة تحكم المالك</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> رؤوف ستور. جميع الحقوق محفوظة.</span>
+        <span>الأسعار بالجنيه المصري</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float store-wa-link" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.96-3.48-.23-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.7l6.1-1.6a11.33 11.33 0 0 0 5.37 1.37h.01c6.26 0 11.36-5.1 11.37-11.37a11.3 11.3 0 0 0-3.34-8.05"/></svg>
+  </a>
+
+  <!-- ============ Product modal ============ -->
+  <dialog id="product-dialog" aria-labelledby="pm-title">
+    <div class="dlg-shell">
+      <div class="dlg-head">
+        <h3>تفاصيل الخاتم</h3>
+        <button class="icon-btn dark" data-close aria-label="إغلاق"><span class="icon">close</span></button>
+      </div>
+      <div class="dlg-body">
+        <div class="pm-grid">
+          <div>
+            <div class="pm-main" id="pm-main" role="button" tabindex="0" aria-label="تكبير الصورة">
+              <img id="pm-img" src="" alt="">
+              <span class="pm-zoom-hint"><span class="icon" style="font-size:16px">zoom_in</span> اضغط للتكبير</span>
+            </div>
+            <div class="pm-thumbs" id="pm-thumbs"></div>
+          </div>
+          <div class="pm-info">
+            <div style="display:flex;gap:8px;flex-wrap:wrap" id="pm-badges"></div>
+            <h2 id="pm-title"></h2>
+            <div class="price num" id="pm-price"></div>
+            <p class="pm-desc" id="pm-desc"></p>
+            <table class="spec-table" id="pm-specs"></table>
+            <div class="field" id="pm-size-field">
+              <label for="pm-size">مقاس الخاتم <span class="req">*</span></label>
+              <select id="pm-size"></select>
+              <span class="err">اختر المقاس قبل المتابعة.</span>
+            </div>
+            <details class="size-guide">
+              <summary>دليل المقاسات المبسط</summary>
+              <table id="size-guide-table"></table>
+              <p>قِس قطر خاتم يناسبك من الداخل بالمسطرة (بالمليمتر) واختر أقرب مقاس. لو مش متأكد اختر «لا أعرف مقاسي» وهنساعدك على واتساب.</p>
+            </details>
+            <div class="pm-actions">
+              <button class="btn btn-wa" type="button" id="pm-order"><span class="icon">bolt</span> اطلب الآن</button>
+              <button class="btn btn-outline" type="button" id="pm-add"><span class="icon">add_shopping_cart</span> أضف إلى السلة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Cart ============ -->
+  <dialog id="cart-dialog" class="dlg-md" aria-labelledby="cart-title">
+    <div class="dlg-shell">
+      <div class="dlg-head">
+        <h3 id="cart-title">سلة المشتريات</h3>
+        <button class="icon-btn dark" data-close aria-label="إغلاق"><span class="icon">close</span></button>
+      </div>
+      <div class="dlg-body">
+        <div class="line-items" id="cart-items"></div>
+        <div class="total-row" id="cart-total-row"><span>الإجمالي</span><span class="num" id="cart-total"></span></div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-outline" data-close type="button">متابعة التسوق</button>
+        <button class="btn btn-wa" type="button" id="cart-checkout"><span class="icon">check_circle</span> إتمام الطلب</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ Checkout ============ -->
+  <dialog id="checkout-dialog" aria-labelledby="co-title">
+    <form class="dlg-shell" id="checkout-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="co-title">إتمام الطلب</h3>
+        <button class="icon-btn dark" data-close type="button" aria-label="إغلاق"><span class="icon">close</span></button>
+      </div>
+      <div class="dlg-body">
+        <div class="checkout-grid">
+          <div>
+            <h4>بيانات التوصيل</h4>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="co-name">الاسم بالكامل <span class="req">*</span></label>
+                <input id="co-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمود الشريف">
+                <span class="err">اكتب اسمك بالكامل.</span>
+              </div>
+              <div class="field full">
+                <label for="co-phone">رقم الموبايل <span class="req">*</span></label>
+                <input id="co-phone" name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+                <span class="err">اكتب رقم موبايل مصري صحيح من 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</span>
+              </div>
+              <div class="field full">
+                <label for="co-address">العنوان بالتفصيل <span class="req">*</span></label>
+                <textarea id="co-address" name="address" maxlength="300" autocomplete="street-address" placeholder="المحافظة، المدينة، الشارع، رقم العمارة والشقة، علامة مميزة"></textarea>
+                <span class="err">اكتب العنوان بالتفصيل (10 أحرف على الأقل).</span>
+              </div>
+              <div class="field full">
+                <label for="co-notes">ملاحظات (اختياري)</label>
+                <textarea id="co-notes" name="notes" maxlength="400" placeholder="مثال: نقش اسم «محمد» من الداخل، أو ميعاد مناسب للتوصيل" style="min-height:76px"></textarea>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4>ملخص الطلب</h4>
+            <div class="line-items" id="co-items"></div>
+            <div class="total-row"><span>الإجمالي</span><span class="num" id="co-total"></span></div>
+            <p class="secure-note"><span class="icon">verified_user</span> الدفع عند الاستلام. بعد تأكيد الطلب هيفتح واتساب برسالة فيها كل التفاصيل جاهزة للإرسال لرؤوف ستور.</p>
+          </div>
+        </div>
+        <div class="form-error" id="co-error" hidden style="margin-top:14px"></div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-outline" data-close type="button">رجوع</button>
+        <button class="btn btn-wa" type="submit" id="co-submit"><span class="icon">check_circle</span> تأكيد الطلب</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ Thank you ============ -->
+  <dialog id="thanks-dialog" class="dlg-sm" aria-labelledby="th-title">
+    <div class="thanks">
+      <span class="seal"><span class="icon" id="th-icon">workspace_premium</span></span>
+      <h3 id="th-title"></h3>
+      <div class="order-no num" id="th-number" hidden></div>
+      <p id="th-text"></p>
+      <div class="btns">
+        <a class="btn btn-wa" id="th-wa" href="#" target="_blank" rel="noopener"><span class="icon">chat</span> إرسال التفاصيل على واتساب</a>
+        <button class="btn btn-outline" data-close type="button">تمام</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المالك — رؤوف ستور | Raouf Store</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E1A2B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230E1A2B'/%3E%3Cpath d='M20 26l6-8h12l6 8-12 20z' fill='none' stroke='%23C6A15B' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+  <!-- ============ شاشة تسجيل الدخول ============ -->
+  <div class="auth-wrap" id="auth-view">
+    <form class="auth-card" id="login-form" novalidate>
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><span class="icon">diamond</span></span>
+        <span>
+          <span class="brand-name">رؤوف ستور</span>
+          <span class="brand-sub">Raouf Store</span>
+        </span>
+      </a>
+      <h1>دخول لوحة تحكم المالك</h1>
+      <p>سجّل دخولك بحساب الإدارة المعتمد على Firebase لإدارة الطلبات والمنتجات والتقييمات.</p>
+
+      <div class="field">
+        <label for="login-email">البريد الإلكتروني <span class="req">*</span></label>
+        <input id="login-email" name="email" type="email" autocomplete="email" dir="ltr" style="text-align:right" placeholder="admin@raoufstore.com" required>
+        <span class="err">اكتب بريد إلكتروني صحيح.</span>
+      </div>
+
+      <div class="field">
+        <label for="login-pass">كلمة المرور <span class="req">*</span></label>
+        <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        <span class="err">اكتب كلمة المرور.</span>
+      </div>
+
+      <div class="form-error" id="login-error" hidden></div>
+
+      <button class="btn btn-navy btn-block" type="submit" id="login-submit">
+        <span class="icon">lock_open</span> دخول لوحة التحكم
+      </button>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px">
+        <button class="link-btn" type="button" id="reset-pass-btn">نسيت كلمة المرور؟</button>
+        <a href="index.html" class="link-btn">العودة للمتجر</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- ============ لوحة التحكم ============ -->
+  <div id="dash-view" hidden>
+    <header class="admin-header">
+      <div class="container">
+        <div>
+          <h1>لوحة تحكم المالك — رؤوف ستور</h1>
+          <p id="admin-account">إدارة الطلبات والمنتجات والتقييمات وإعدادات الواتساب</p>
+        </div>
+        <div class="actions">
+          <a href="index.html" class="btn btn-gold btn-sm"><span class="icon">storefront</span> العودة للمتجر</a>
+          <button class="btn btn-ghost-light btn-sm" type="button" id="logout-btn"><span class="icon">logout</span> قفل اللوحة</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- تنبيه صلاحيات Firebase لو ظهرت مشكلة -->
+      <div class="form-error" id="perm-warning" hidden style="margin-bottom:20px;line-height:1.7"></div>
+
+      <!-- نظرة عامة -->
+      <section class="stats-grid" aria-label="إحصائيات المتجر">
+        <div class="stat new">
+          <div><small>طلبات جديدة</small><b class="num" id="st-new">0</b></div>
+          <span class="icon">shopping_cart</span>
+        </div>
+        <div class="stat done">
+          <div><small>طلبات مكتملة</small><b class="num" id="st-done">0</b></div>
+          <span class="icon">task_alt</span>
+        </div>
+        <div class="stat">
+          <div><small>إجمالي الطلبات</small><b class="num" id="st-orders">0</b></div>
+          <span class="icon">receipt_long</span>
+        </div>
+        <div class="stat">
+          <div><small>عدد المنتجات</small><b class="num" id="st-products">0</b></div>
+          <span class="icon">diamond</span>
+        </div>
+        <div class="stat rate">
+          <div><small>متوسط التقييمات</small><b class="num" id="st-rating">0.0 ★ (0)</b></div>
+          <span class="icon">star</span>
+        </div>
+      </section>
+
+      <!-- التبويبات -->
+      <div class="tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+        <button class="tab" type="button" role="tab" data-tab="orders" aria-selected="true">
+          إدارة الطلبات <span class="badge-count" id="tab-new-orders" hidden>0</span>
+        </button>
+        <button class="tab" type="button" role="tab" data-tab="products" aria-selected="false">
+          إدارة المنتجات
+        </button>
+        <button class="tab" type="button" role="tab" data-tab="reviews" aria-selected="false">
+          إدارة التقييمات <span class="badge-count" id="tab-pending-reviews" hidden>0</span>
+        </button>
+        <button class="tab" type="button" role="tab" data-tab="settings" aria-selected="false">
+          إعدادات المتجر
+        </button>
+      </div>
+
+      <!-- 1) إدارة الطلبات -->
+      <section class="tab-panel" id="panel-orders">
+        <div class="panel-head">
+          <div>
+            <h2>الطلبات الواردة</h2>
+            <p>حدّث حالة الطلب أو تواصل فوراً مع العميل عبر واتساب.</p>
+          </div>
+          <div class="panel-tools">
+            <label class="sr-only" for="order-search">بحث في الطلبات</label>
+            <input type="search" id="order-search" placeholder="ابحث باسم العميل، الموبايل، أو رقم الطلب…">
+            <label class="sr-only" for="order-status-filter">تصفية حسب الحالة</label>
+            <select id="order-status-filter" style="height:40px;border:1px solid var(--line);border-radius:var(--r-sm);padding:0 12px;background:var(--white)">
+              <option value="all">كل الحالات</option>
+              <option value="new">طلب جديد</option>
+              <option value="processing">قيد التجهيز</option>
+              <option value="shipped">تم الشحن</option>
+              <option value="completed">مكتمل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>بيانات العميل</th>
+                <th>المنتجات والمقاس</th>
+                <th>الإجمالي</th>
+                <th>حالة الطلب</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2) إدارة المنتجات -->
+      <section class="tab-panel" id="panel-products" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>إدارة المنتجات والخواتم</h2>
+            <p>أضف أو عدّل أو احذف أي خاتم، والتغييرات تظهر فوراً في المتجر.</p>
+          </div>
+          <div class="panel-tools">
+            <label class="sr-only" for="product-search">بحث في المنتجات</label>
+            <input type="search" id="product-search" placeholder="ابحث باسم الخاتم أو العيار…">
+            <button class="btn btn-outline btn-sm" type="button" id="seed-products-btn" hidden>
+              <span class="icon">cloud_upload</span> رفع التشكيلة الافتراضية (8 خواتم)
+            </button>
+            <button class="btn btn-navy btn-sm" type="button" id="add-product-btn">
+              <span class="icon">add</span> إضافة خاتم جديد
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-products" id="admin-products"></div>
+      </section>
+
+      <!-- 3) إدارة التقييمات -->
+      <section class="tab-panel" id="panel-reviews" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>إدارة تقييمات العملاء</h2>
+            <p>وافق على ظهور التقييمات الجديدة، أضف رد المتجر، أو احذف أي تقييم.</p>
+          </div>
+          <div class="panel-tools">
+            <label class="sr-only" for="review-filter">تصفية التقييمات</label>
+            <select id="review-filter" style="height:40px;border:1px solid var(--line);border-radius:var(--r-sm);padding:0 12px;background:var(--white)">
+              <option value="all">كل التقييمات</option>
+              <option value="pending">بانتظار الموافقة</option>
+              <option value="approved">منشور في المتجر</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-reviews" id="admin-reviews"></div>
+      </section>
+
+      <!-- 4) إعدادات المتجر -->
+      <section class="tab-panel" id="panel-settings" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>إعدادات المتجر</h2>
+            <p>التحكم في رقم واتساب استقبال الطلبات والتقييمات وطريقة نشر آراء العملاء.</p>
+          </div>
+        </div>
+
+        <form class="settings-card" id="settings-form" novalidate>
+          <h3>بيانات التواصل واستقبال الطلبات</h3>
+          <div class="field">
+            <label for="set-whatsapp">رقم واتساب المتجر <span class="req">*</span></label>
+            <input id="set-whatsapp" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01023403147" maxlength="16">
+            <span class="hint">الرقم الافتراضي: <span class="num">01023403147</span> — يتم تحويل الطلبات والتقييمات عليه تلقائياً بالصيغة الدولية.</span>
+            <span class="err">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015).</span>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="set-auto-approve">
+            <span>الموافقة التلقائية على التقييمات الجديدة (تظهر للزوار فوراً بدون انتظار المراجعة)</span>
+          </label>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-navy" type="submit" id="settings-save">
+              <span class="icon">save</span> حفظ الإعدادات
+            </button>
+            <button class="btn btn-outline" type="button" id="settings-seed-btn">
+              <span class="icon">inventory_2</span> استعادة التشكيلة الافتراضية في Firebase
+            </button>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+          <div>
+            <h3 style="margin-bottom:8px">معرّف حساب المالك (UID)</h3>
+            <p class="muted" style="font-size:13.5px;margin-bottom:8px">تحتاجه فقط لو أردت تقييد قواعد Firestore لحسابك بعينه.</p>
+            <div class="uid-box" id="admin-uid">—</div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ نافذة إضافة / تعديل خاتم ============ -->
+  <dialog id="product-form-dialog" class="dlg-md" aria-labelledby="pf-title">
+    <form class="dlg-shell" id="product-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="pf-title">إضافة خاتم جديد</h3>
+        <button class="icon-btn dark" data-close type="button" aria-label="إغلاق"><span class="icon">close</span></button>
+      </div>
+      <div class="dlg-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="pf-name">اسم الخاتم <span class="req">*</span></label>
+            <input id="pf-name" type="text" maxlength="100" placeholder="مثال: خاتم الميزان الملكي للمحامين">
+            <span class="err">اكتب اسم الخاتم.</span>
+          </div>
+
+          <div class="field">
+            <label for="pf-gender">الفئة <span class="req">*</span></label>
+            <select id="pf-gender">
+              <option value="men">رجالي</option>
+              <option value="women">حريمي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pf-occasion">المناسبة / المهنة <span class="req">*</span></label>
+            <select id="pf-occasion">
+              <option value="lawyer">خواتم المحامين</option>
+              <option value="doctor">خواتم الأطباء</option>
+              <option value="football">خواتم لاعبي الكرة</option>
+              <option value="classic">كلاسيك وتقيلة</option>
+              <option value="gems">أحجار كريمة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pf-metal">المعدن <span class="req">*</span></label>
+            <select id="pf-metal">
+              <option value="silver">فضة</option>
+              <option value="gold">ذهب</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pf-karat">العيار <span class="req">*</span></label>
+            <select id="pf-karat"></select>
+          </div>
+
+          <div class="field">
+            <label for="pf-weight">الوزن التقريبي (جرام) <span class="req">*</span></label>
+            <input id="pf-weight" type="number" step="0.1" min="0.5" max="500" placeholder="18">
+            <span class="err">اكتب وزن صحيح بالجرام.</span>
+          </div>
+
+          <div class="field">
+            <label for="pf-price">السعر (جنيه مصري) <span class="req">*</span></label>
+            <input id="pf-price" type="number" step="1" min="1" placeholder="2650">
+            <span class="err">اكتب سعر صحيح.</span>
+          </div>
+
+          <div class="field">
+            <label for="pf-stone">الحجر / تفاصيل النقش</label>
+            <input id="pf-stone" type="text" maxlength="100" placeholder="مثال: أونيكس أسود طبيعي">
+          </div>
+
+          <div class="field">
+            <label for="pf-sort">ترتيب العرض (الأصغر يظهر أولاً)</label>
+            <input id="pf-sort" type="number" step="1" min="1" placeholder="1">
+          </div>
+
+          <div class="field full">
+            <label for="pf-desc">وصف الخاتم</label>
+            <textarea id="pf-desc" maxlength="500" placeholder="وصف مختصر يوضح الصياغة والتفاصيل وإمكانية التخصيص…"></textarea>
+          </div>
+
+          <div class="field full" style="display:flex;flex-direction:row;gap:20px;flex-wrap:wrap">
+            <label class="check"><input type="checkbox" id="pf-engraving" checked><span>متاح النقش بالاسم</span></label>
+            <label class="check"><input type="checkbox" id="pf-active" checked><span>ظاهر في المتجر</span></label>
+          </div>
+
+          <div class="field full">
+            <span class="label">صور الخاتم <span class="req">*</span></span>
+            <div class="img-manager" id="pf-images"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="pf-img-url" type="url" dir="ltr" style="text-align:right;flex:1" placeholder="أو الصق رابط صورة مباشر (https://... أو assets/img/...)">
+              <button class="btn btn-outline btn-sm" type="button" id="pf-add-url">إضافة رابط</button>
+            </div>
+            <span class="hint">الصورة الأولى هي الصورة الرئيسية في كارت الخاتم. اضغط على أي صورة أخرى لجعلها الرئيسية.</span>
+            <span class="err" id="pf-img-err">أضف صورة واحدة على الأقل للخاتم.</span>
+          </div>
+        </div>
+        <div class="form-error" id="pf-error" hidden style="margin-top:14px"></div>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn btn-outline" data-close type="button">إلغاء</button>
+        <button class="btn btn-navy" type="submit" id="pf-submit"><span class="icon">save</span> حفظ الخاتم</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

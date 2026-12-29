@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ملاحظة: لو أردت تقييد الإدارة لحساب واحد بعينه بعد إنشاء حسابك،
+    // استبدل السطر التالي بـ:
+    // return request.auth != null && request.auth.uid == "ضع_الـUID_هنا";
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    // المنتجات: الجميع يقرأها، المالك فقط يضيف أو يعدّل أو يحذف
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // إعدادات المتجر (رقم الواتساب وخيار الموافقة التلقائية)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // عدّاد أرقام الطلبات التسلسلي (#1, #2, #3...)
+    match /counters/orders {
+      allow read: if true;
+      allow create: if request.resource.data.value == 1;
+      allow update: if request.resource.data.value == resource.data.value + 1;
+      allow delete: if isAdmin();
+    }
+
+    // الطلبات: الزائر يرسل طلباً جديداً فقط، المالك فقط يطلع عليها أو يحدّث حالتها
+    match /orders/{orderId} {
+      allow create: if
+        request.resource.data.status == 'new' &&
+        request.resource.data.orderNumber is int &&
+        request.resource.data.orderNumber > 0 &&
+        request.resource.data.total is number &&
+        request.resource.data.total > 0 &&
+        request.resource.data.items is list &&
+        request.resource.data.items.size() > 0 &&
+        request.resource.data.customer.name is string &&
+        request.resource.data.customer.name.size() >= 2 &&
+        request.resource.data.customer.phone is string &&
+        request.resource.data.customer.address is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // التقييمات: الزائر يقرأ المنشور فقط ويضيف تقييماً جديداً، المالك يوافق أو يرد أو يحذف
+    match /reviews/{reviewId} {
+      allow read: if resource.data.approved == true || isAdmin();
+      allow create: if
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 2 &&
+        request.resource.data.name.size() <= 80 &&
+        request.resource.data.comment is string &&
+        request.resource.data.comment.size() >= 2 &&
+        request.resource.data.comment.size() <= 600 &&
+        request.resource.data.rating is int &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        request.resource.data.reply == '' &&
+        (
+          request.resource.data.approved == false ||
+          (
+            exists(/databases/$(database)/documents/settings/store) &&
+            get(/databases/$(database)/documents/settings/store).data.autoApproveReviews == true
+          )
+        );
+      allow update, delete: if isAdmin();
+    }
+  }
+}
