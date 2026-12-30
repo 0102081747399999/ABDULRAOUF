@@ -59,6 +59,9 @@ service cloud.firestore {
         request.resource.data.rating is int &&
         request.resource.data.rating >= 1 &&
         request.resource.data.rating <= 5 &&
+        (!('treatmentRating' in request.resource.data) || (request.resource.data.treatmentRating is int && request.resource.data.treatmentRating >= 1 && request.resource.data.treatmentRating <= 5)) &&
+        (!('serviceRating' in request.resource.data) || (request.resource.data.serviceRating is int && request.resource.data.serviceRating >= 1 && request.resource.data.serviceRating <= 5)) &&
+        (!('qualityRating' in request.resource.data) || (request.resource.data.qualityRating is int && request.resource.data.qualityRating >= 1 && request.resource.data.qualityRating <= 5)) &&
         request.resource.data.reply == '' &&
         (
           request.resource.data.approved == false ||

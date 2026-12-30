@@ -4,9 +4,9 @@ import {
   runTransaction, serverTimestamp
 } from "./firebase.js";
 import {
-  DEFAULT_WHATSAPP, DEFAULT_PRODUCTS, GENDERS, OCCASIONS, METALS, RING_SIZES,
+  DEFAULT_WHATSAPP, DEFAULT_PRODUCTS, KARATS, GENDERS, OCCASIONS, METALS, RING_SIZES,
   karatLabel, karatFull, money, esc, starsHTML, timeAgo, normalizeEgPhone, normalizeDigits,
-  waLink, buildOrderMessage, buildReviewMessage, toast
+  toIntlPhone, waLink, buildOrderMessage, buildReviewMessage, toast
 } from "./shared.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -42,6 +42,8 @@ function applyPhone() {
   $$(".store-phone").forEach((el) => (el.textContent = phone));
   const link = waLink(phone, "مرحباً رؤوف ستور، عندي استفسار عن الخواتم.");
   $$(".store-wa-link, #hero-wa").forEach((a) => (a.href = link));
+  const tel = `tel:+${toIntlPhone(phone)}`;
+  $$(".store-tel-link").forEach((a) => (a.href = tel));
 }
 
 // ================= المنتجات =================
@@ -52,14 +54,54 @@ function listenProducts() {
     state.products = snap.empty ? DEFAULT_PRODUCTS : list;
     state.productsReady = true;
     syncCartWithProducts();
+    renderKaratSections();
     renderProducts();
   }, (err) => {
     console.warn("تعذر تحميل المنتجات من Firebase:", err);
     state.usingDefaults = true;
     state.products = DEFAULT_PRODUCTS;
     state.productsReady = true;
+    renderKaratSections();
     renderProducts();
   });
+}
+
+function shelfHTML(metal, karatObj) {
+  const list = state.products
+    .filter((p) => p.metal === metal && String(p.karat) === karatObj.v)
+    .sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
+  const label = metal === "gold" ? `ذهب عيار ${karatObj.v}` : `فضة ${karatObj.v}`;
+  const countTxt = list.length === 0 ? "حسب الطلب"
+    : list.length === 1 ? "خاتم واحد"
+    : list.length === 2 ? "خاتمان"
+    : list.length <= 10 ? `${list.length} خواتم` : `${list.length} خاتماً`;
+  const customWa = waLink(state.settings.whatsapp, `مرحباً رؤوف ستور، أرغب في تصميم خاتم ${label}.`);
+
+  return `
+    <div class="karat-shelf" id="shelf-${metal}-${karatObj.v}">
+      <div class="shelf-head">
+        <div class="shelf-title">
+          <span class="shelf-tag">${esc(label)}</span>
+          <h4>قسم ${esc(label)} — ${esc(karatObj.note)}</h4>
+          <small>(${countTxt})</small>
+        </div>
+        <button class="link-btn" type="button" data-shelf-filter="${metal}:${karatObj.v}">تصفية هذا العيار</button>
+      </div>
+      ${list.length
+        ? `<div class="product-grid">${list.map(cardHTML).join("")}</div>`
+        : `<div class="shelf-empty">
+             <span>تُصاغ خواتم ${esc(label)} حالياً حسب الطلب بالوزن والمقاس الذي تختاره.</span>
+             <a class="btn btn-wa btn-sm" href="${customWa}" target="_blank" rel="noopener">اطلب صياغة خاصة</a>
+           </div>`}
+    </div>`;
+}
+
+function renderKaratSections() {
+  const silverBox = $("#silver-shelves");
+  const goldBox = $("#gold-shelves");
+  if (!silverBox || !goldBox || !state.productsReady) return;
+  silverBox.innerHTML = KARATS.silver.map((k) => shelfHTML("silver", k)).join("");
+  goldBox.innerHTML = KARATS.gold.map((k) => shelfHTML("gold", k)).join("");
 }
 
 function sortProducts(list) {
@@ -473,22 +515,46 @@ function renderReviews() {
   $("#avg-stars").innerHTML = starsHTML(avg);
   $("#reviews-total").textContent = total;
 
+  const avgOf = (field) => {
+    const vals = all.map((r) => Number(r[field])).filter((n) => n >= 1 && n <= 5);
+    return vals.length ? `${(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1)} / 5` : null;
+  };
+  const tAvg = avgOf("treatmentRating"), sAvg = avgOf("serviceRating"), qAvg = avgOf("qualityRating");
+  const bd = $("#score-breakdown");
+  if (bd) {
+    const hasAny = !!(tAvg || sAvg || qAvg);
+    bd.hidden = !hasAny;
+    if (hasAny) {
+      $("#avg-treatment").textContent = tAvg || "—";
+      $("#avg-service").textContent = sAvg || "—";
+      $("#avg-quality").textContent = qAvg || "—";
+    }
+  }
+
   const list = $("#reviews-list");
   if (!total) {
-    list.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>كن أول من يقيّم رؤوف ستور</h3><p>اختار عدد النجوم واكتب كلمتك، وتقييمك هيظهر هنا.</p></div>`;
+    list.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>كن أول من يقيّم رؤوف ستور</h3><p>قيّم المعاملة وخدمة العملاء والتواصل، وتقييمك هيظهر هنا.</p></div>`;
     return;
   }
   const shown = all.slice(0, state.reviewsShown);
-  list.innerHTML = shown.map((r) => `
-    <article class="review-card">
-      <header>
-        ${starsHTML(r.rating)}
-        ${r.pending ? `<span class="pending-tag">بانتظار مراجعة المتجر</span>` : `<time>${esc(timeAgo(r.createdAt))}</time>`}
-      </header>
-      <p>${esc(r.comment)}</p>
-      ${r.reply ? `<div class="reply"><b>رد رؤوف ستور</b>${esc(r.reply)}</div>` : ""}
-      <span class="who">${esc(r.name)}</span>
-    </article>`).join("") +
+  list.innerHTML = shown.map((r) => {
+    const tags = [
+      r.treatmentRating ? `<span class="review-tag">المعاملة: <b>${esc(r.treatmentRating)}/5</b></span>` : "",
+      r.serviceRating ? `<span class="review-tag">خدمة العملاء والتواصل: <b>${esc(r.serviceRating)}/5</b></span>` : "",
+      r.qualityRating ? `<span class="review-tag">جودة الخامة: <b>${esc(r.qualityRating)}/5</b></span>` : ""
+    ].filter(Boolean).join("");
+    return `
+      <article class="review-card">
+        <header>
+          ${starsHTML(r.rating)}
+          ${r.pending ? `<span class="pending-tag">بانتظار مراجعة المتجر</span>` : `<time>${esc(timeAgo(r.createdAt))}</time>`}
+        </header>
+        ${tags ? `<div class="review-tags">${tags}</div>` : ""}
+        <p>${esc(r.comment)}</p>
+        ${r.reply ? `<div class="reply"><b>رد رؤوف ستور</b>${esc(r.reply)}</div>` : ""}
+        <span class="who">${esc(r.name)}</span>
+      </article>`;
+  }).join("") +
     (all.length > state.reviewsShown ? `<button class="btn btn-outline reviews-more" type="button" id="reviews-more">عرض تقييمات أكثر (${all.length - state.reviewsShown})</button>` : "");
 }
 
@@ -496,6 +562,9 @@ async function submitReview(e) {
   e.preventDefault();
   const form = e.currentTarget;
   const rating = Number(form.querySelector('input[name="rating"]:checked')?.value || 0);
+  const treatmentRating = Number(form.querySelector('input[name="treatmentRating"]:checked')?.value || 0);
+  const serviceRating = Number(form.querySelector('input[name="serviceRating"]:checked')?.value || 0);
+  const qualityRating = Number(form.querySelector('input[name="qualityRating"]:checked')?.value || 0);
   const name = $("#rv-name").value.trim();
   const comment = $("#rv-comment").value.trim();
   $("#rating-field").classList.toggle("invalid", !rating);
@@ -509,18 +578,31 @@ async function submitReview(e) {
   const waWin = preOpenWindow();
   const approved = state.settings.autoApproveReviews === true;
 
+  const payload = {
+    name, rating, comment, approved, reply: "", createdAt: serverTimestamp()
+  };
+  if (treatmentRating) payload.treatmentRating = treatmentRating;
+  if (serviceRating) payload.serviceRating = serviceRating;
+  if (qualityRating) payload.qualityRating = qualityRating;
+
   try {
-    const ref = await addDoc(collection(db, "reviews"), {
-      name, rating, comment, approved, reply: "", createdAt: serverTimestamp()
-    });
-    if (!approved) savePendingLocal([...pendingLocal(), { id: ref.id, name, rating, comment, ts: Date.now() }]);
+    const ref = await addDoc(collection(db, "reviews"), payload);
+    if (!approved) {
+      savePendingLocal([...pendingLocal(), {
+        id: ref.id, name, rating, comment,
+        ...(treatmentRating ? { treatmentRating } : {}),
+        ...(serviceRating ? { serviceRating } : {}),
+        ...(qualityRating ? { qualityRating } : {}),
+        ts: Date.now()
+      }]);
+    }
     renderReviews();
     form.reset();
 
-    const url = waLink(state.settings.whatsapp, buildReviewMessage({ name, rating, comment }));
+    const url = waLink(state.settings.whatsapp, buildReviewMessage({ name, rating, treatmentRating, serviceRating, qualityRating, comment }));
     if (waWin && !waWin.closed) waWin.location.href = url;
     showThanks({
-      title: "شكراً على كلمتك الحلوة!",
+      title: "شكراً على تقييمك وكلمتك الحلوة!",
       text: approved ? "تقييمك اتضاف وظهر في قسم التقييمات." : "تقييمك وصلنا واتضاف للعداد، وهيظهر للجميع بعد مراجعة المتجر.",
       url, icon: "favorite"
     });
@@ -607,9 +689,16 @@ function bindEvents() {
     syncChips(); renderProducts(); goToCatalog();
   }));
 
-  // كروت المنتجات
-  $("#product-grid").addEventListener("click", (e) => {
+  // كروت المنتجات في الكتالوج وفي أقسام العيارات
+  const handleProductClick = (e) => {
     if (e.target.closest("[data-clear]")) { state.filters.q = ""; $("#search-input").value = ""; setFilter("all"); return; }
+    const shelfFilter = e.target.closest("[data-shelf-filter]");
+    if (shelfFilter) {
+      Object.assign(state.filters, { gender: null, metal: null, karat: shelfFilter.dataset.shelfFilter, occasion: null, q: "" });
+      $("#search-input").value = "";
+      syncChips(); renderProducts(); goToCatalog();
+      return;
+    }
     const view = e.target.closest("[data-view]");
     if (view) return openProduct(view.dataset.view);
     const buy = e.target.closest("[data-buy]");
@@ -617,7 +706,9 @@ function bindEvents() {
       const p = findProduct(buy.dataset.buy);
       if (p) openCheckout([itemFromProduct(p)], "direct");
     }
-  });
+  };
+  $("#product-grid").addEventListener("click", handleProductClick);
+  $("#karat-sections")?.addEventListener("click", handleProductClick);
 
   // نافذة المنتج
   $("#pm-thumbs").addEventListener("click", (e) => {

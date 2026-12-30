@@ -10,7 +10,7 @@ import {
 import {
   DEFAULT_WHATSAPP, DEFAULT_PRODUCTS, KARATS, GENDERS, OCCASIONS, STATUSES,
   karatLabel, money, esc, starsHTML, timeAgo, formatDateTime,
-  normalizeEgPhone, normalizeDigits, waLink, toast
+  normalizeEgPhone, normalizeDigits, toIntlPhone, waLink, toast
 } from "./shared.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -205,6 +205,7 @@ function renderOrders() {
       `<div><strong>${esc(it.name)}</strong>${it.qty > 1 ? ` × ${it.qty}` : ""}<small>${esc(it.karatLabel || karatLabel(it))} — مقاس: ${esc(it.size)}</small></div>`
     ).join("");
     const waUrl = o.customer?.phone ? waLink(o.customer.phone, customerFollowupMsg(o)) : "#";
+    const telUrl = o.customer?.phone ? `tel:+${toIntlPhone(o.customer.phone)}` : "#";
     return `
       <tr>
         <td data-label="رقم الطلب">
@@ -230,6 +231,7 @@ function renderOrders() {
         <td data-label="إجراءات">
           <div class="row-actions">
             <a class="btn btn-wa btn-sm" href="${waUrl}" target="_blank" rel="noopener"><span class="icon" style="font-size:18px">chat</span> واتساب</a>
+            <a class="btn btn-outline btn-sm" href="${telUrl}" aria-label="اتصال بالعميل"><span class="icon" style="font-size:18px">call</span> اتصال</a>
             <button class="btn btn-danger btn-sm" type="button" data-delete-order="${esc(o.id)}" aria-label="حذف الطلب #${esc(o.orderNumber)}"><span class="icon" style="font-size:18px">delete</span></button>
           </div>
         </td>
@@ -466,7 +468,13 @@ function renderReviews() {
     return;
   }
 
-  box.innerHTML = list.map((r) => `
+  box.innerHTML = list.map((r) => {
+    const tags = [
+      r.treatmentRating ? `<span class="review-tag">المعاملة: <b>${esc(r.treatmentRating)}/5</b></span>` : "",
+      r.serviceRating ? `<span class="review-tag">خدمة العملاء والتواصل: <b>${esc(r.serviceRating)}/5</b></span>` : "",
+      r.qualityRating ? `<span class="review-tag">جودة الخامة: <b>${esc(r.qualityRating)}/5</b></span>` : ""
+    ].filter(Boolean).join("");
+    return `
     <article class="ar-card ${r.approved ? "" : "pending"}">
       <div>
         <div class="ar-head">
@@ -475,6 +483,7 @@ function renderReviews() {
           <span class="status-pill ${r.approved ? "ok" : "wait"}">${r.approved ? "منشور" : "بانتظار الموافقة"}</span>
           <time>${esc(timeAgo(r.createdAt))}</time>
         </div>
+        ${tags ? `<div class="review-tags" style="margin-top:8px">${tags}</div>` : ""}
         <p>${esc(r.comment)}</p>
       </div>
       <div class="ar-actions">
@@ -491,7 +500,8 @@ function renderReviews() {
         <input id="rep-${esc(r.id)}" type="text" maxlength="400" value="${esc(r.reply || "")}" placeholder="اكتب رد رؤوف ستور على هذا التقييم…">
         <button class="btn btn-navy btn-sm" type="submit">حفظ الرد</button>
       </form>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 }
 
 // ================= إعدادات المتجر =================

@@ -28,12 +28,10 @@
 
       <nav class="main-nav" id="main-nav" aria-label="القائمة الرئيسية">
         <a href="#top">الرئيسية</a>
-        <a href="#catalog" data-nav-filter="gender:men,metal:silver">خواتم فضة رجالي</a>
+        <a href="#karat-sections">الأقسام والعيارات</a>
         <a href="#professions">خواتم المهن</a>
-        <a href="#catalog" data-nav-filter="metal:gold">خواتم ذهب</a>
-        <a href="#catalog" data-nav-filter="gender:women">حريمي</a>
-        <a href="#karats">العيارات</a>
-        <a href="#reviews">تقييمات العملاء</a>
+        <a href="#catalog">التشكيلة الكاملة</a>
+        <a href="#reviews">التقييمات والتواصل</a>
       </nav>
 
       <div class="header-actions">
@@ -49,7 +47,7 @@
     <div class="search-bar" id="search-bar" hidden>
       <form class="container" id="search-form" role="search">
         <label for="search-input" class="sr-only">ابحث عن خاتم</label>
-        <input id="search-input" type="search" placeholder="ابحث باسم الخاتم أو الحجر أو المهنة… مثال: فيروز، ميزان، ذهب 21" autocomplete="off">
+        <input id="search-input" type="search" placeholder="ابحث باسم الخاتم أو العيار أو الحجر… مثال: فضة 925، فيروز، ذهب 21" autocomplete="off">
         <button class="btn btn-gold" type="submit">بحث</button>
       </form>
     </div>
@@ -59,26 +57,87 @@
     <!-- ============ Hero ============ -->
     <section class="hero">
       <div class="container hero-inner">
-        <div>
-          <span class="hero-tag"><span class="icon" style="font-size:18px">verified</span> فضة ثقيلة 925 / 950 / 999 — ذهب 18 / 21 / 24</span>
-          <h1>فخامة تليق بمكانتك..<span class="line2">خواتم رؤوف ستور</span></h1>
-          <p class="hero-desc">تشكيلة حصرية من أرقى خواتم الفضة الثقيلة والذهب، مصاغة بدقة لتناسب المحامين والأطباء والرياضيين.</p>
+        <div class="hero-copy">
+          <span class="hero-tag"><span class="icon" style="font-size:17px">verified</span> فضة ثقيلة وذهب مدموغ</span>
+          <h1>فخامة تليق بمكانتك<span class="line2">خواتم رؤوف ستور</span></h1>
+          <p class="hero-desc">خواتم فضة ثقيلة وذهب بصياغة متقنة للمحامين والأطباء والرياضيين، مع نقش مخصص حسب طلبك.</p>
           <div class="hero-cta">
-            <a href="#catalog" class="btn btn-gold"><span class="icon">arrow_downward</span> تصفح التشكيلة</a>
+            <a href="#karat-sections" class="btn btn-gold"><span class="icon">diamond</span> تصفح الأقسام</a>
             <a href="#" class="btn btn-wa" id="hero-wa" target="_blank" rel="noopener">
               <span class="icon">chat</span> واتساب: <span class="num store-phone">01023403147</span>
             </a>
+            <a href="tel:+201023403147" class="btn btn-ghost-light store-tel-link">
+              <span class="icon">call</span> اتصال مباشر
+            </a>
           </div>
           <div class="hero-facts">
-            <div><b class="num">925 / 950 / 999</b><span>فضة إسترليني وصافية</span></div>
+            <div><b class="num">925 / 950 / 999</b><span>فضة ثقيلة وصافية</span></div>
             <div><b class="num">18 / 21 / 24</b><span>ذهب مدموغ بفاتورة</span></div>
             <div><b>نقش مخصص</b><span>أسماء ورموز المهن</span></div>
           </div>
         </div>
         <figure class="hero-media" style="margin:0">
-          <img src="assets/img/hero.jpg" alt="خواتم فضة رجالي ثقيلة مرصعة بالفيروز والأونيكس على قماش مخملي كحلي" width="1376" height="768" fetchpriority="high">
-          <figcaption><b>فضة 925</b> بأحجار فيروز وأونيكس طبيعية</figcaption>
+          <img src="assets/img/hero.jpg" alt="خواتم فضة رجالي ثقيلة مرصعة بالفيروز والأونيكس من رؤوف ستور" width="1376" height="768" fetchpriority="high">
+          <figcaption><b>صياغة فاخرة</b> بأحجار طبيعية</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ أقسام الموقع حسب العيار ============ -->
+    <section class="section section-blend" id="karat-sections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">تسوّق حسب العيار</span>
+            <h2>أقسام رؤوف ستور للعيارات المعتمدة</h2>
+          </div>
+          <p>اختر العيار المناسب لك مباشرة — كل قسم يعرض الخواتم المتاحة منه لحظياً من قاعدة البيانات.</p>
+        </div>
+
+        <nav class="karat-nav" aria-label="الانتقال السريع لأقسام العيارات">
+          <a class="karat-pill" href="#shelf-silver-925">قسم فضة 925</a>
+          <a class="karat-pill" href="#shelf-silver-950">قسم فضة 950</a>
+          <a class="karat-pill" href="#shelf-silver-999">قسم فضة 999</a>
+          <a class="karat-pill gold" href="#shelf-gold-18">قسم ذهب عيار 18</a>
+          <a class="karat-pill gold" href="#shelf-gold-21">قسم ذهب عيار 21</a>
+          <a class="karat-pill gold" href="#shelf-gold-24">قسم ذهب عيار 24</a>
+        </nav>
+
+        <div class="karat-groups">
+          <!-- مجموعة الفضة -->
+          <div class="karat-group">
+            <div class="karat-group-head">
+              <div class="karat-group-title">
+                <span class="karat-group-icon"><span class="icon">workspace_premium</span></span>
+                <div>
+                  <h3>أقسام الفضة الثقيلة الفاخرة</h3>
+                  <p>خواتم مدموغة بأوزان حقيقية تبرز النقش اليدوي والأحجار الكريمة.</p>
+                </div>
+              </div>
+              <a href="#catalog" class="btn btn-outline btn-sm" data-nav-filter="metal:silver">عرض كل الفضة</a>
+            </div>
+            <div class="karat-shelves" id="silver-shelves">
+              <div class="skeleton" style="min-height:220px"></div>
+            </div>
+          </div>
+
+          <!-- مجموعة الذهب -->
+          <div class="karat-group gold">
+            <div class="karat-group-head">
+              <div class="karat-group-title">
+                <span class="karat-group-icon"><span class="icon">stars</span></span>
+                <div>
+                  <h3>أقسام الذهب المعتمد</h3>
+                  <p>تُسلَّم كل قطعة بفاتورة رسمية توضح العيار والوزن الدقيق بالجرام.</p>
+                </div>
+              </div>
+              <a href="#catalog" class="btn btn-gold btn-sm" data-nav-filter="metal:gold">عرض كل الذهب</a>
+            </div>
+            <div class="karat-shelves" id="gold-shelves">
+              <div class="skeleton" style="min-height:220px"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -129,9 +188,10 @@
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="kicker">تصفية شاملة</span>
             <h2>التشكيلة الكاملة</h2>
-            <p>اختر الفئة أو العيار أو المهنة، ويمكنك الجمع بين أكثر من فلتر.</p>
           </div>
+          <p>اجمع بين أكثر من فلتر (رجالي أو حريمي + العيار + المهنة) للوصول للخاتم المطلوب فوراً.</p>
         </div>
 
         <div class="catalog-tools">
@@ -175,46 +235,14 @@
       </div>
     </section>
 
-    <!-- ============ Karats ============ -->
-    <section class="section" id="karats">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">جودة معتمدة</span>
-            <h2>العيارات المعتمدة في رؤوف ستور</h2>
-          </div>
-          <p>اضغط على أي عيار لعرض الخواتم المتاحة منه.</p>
-        </div>
-        <div class="karat-grid">
-          <div class="karat-card">
-            <h3><span class="icon">workspace_premium</span> عيارات الفضة الفاخرة</h3>
-            <div class="karat-options">
-              <button class="karat-opt" type="button" data-karat="silver:925"><b class="num">925</b><span>إسترليني فاخر</span></button>
-              <button class="karat-opt" type="button" data-karat="silver:950"><b class="num">950</b><span>نقاء مرتفع</span></button>
-              <button class="karat-opt" type="button" data-karat="silver:999"><b class="num">999</b><span>فضة صافية</span></button>
-            </div>
-            <p>كل خواتم الفضة الثقيلة مدموغة ومصاغة بأوزان حقيقية تُبرز النقش والأحجار الكريمة.</p>
-          </div>
-          <div class="karat-card gold">
-            <h3><span class="icon">stars</span> عيارات الذهب المعتمدة</h3>
-            <div class="karat-options">
-              <button class="karat-opt" type="button" data-karat="gold:18"><b>عيار 18</b><span>تصميمات عصرية</span></button>
-              <button class="karat-opt" type="button" data-karat="gold:21"><b>عيار 21</b><span>الذهب الكلاسيكي</span></button>
-              <button class="karat-opt" type="button" data-karat="gold:24"><b>عيار 24</b><span>ذهب صافٍ</span></button>
-            </div>
-            <p>تُسلَّم كل قطعة ذهب بفاتورة رسمية توضح العيار والوزن الدقيق بالجرام.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Reviews ============ -->
-    <section class="section section-alt" id="reviews">
+    <!-- ============ Reviews & Direct Contact ============ -->
+    <section class="section section-blend" id="reviews">
       <div class="container">
         <div class="reviews-summary">
           <div>
-            <span class="kicker">ثقة عملائنا</span>
-            <h2>تقييمات وآراء عملاء رؤوف ستور</h2>
+            <span class="kicker">رأيك يهمنا</span>
+            <h2>تقييم المعاملة وخدمة العملاء والتواصل</h2>
+            <p class="reviews-summary-sub">شاركنا تقييمك الصادق لأسلوب التعامل وسرعة التواصل وجودة الخواتم في رؤوف ستور.</p>
           </div>
           <div class="score-box">
             <div class="score-num"><span class="num" id="avg-rating">0.0</span><small>من 5 نجوم</small></div>
@@ -223,14 +251,20 @@
               <span>إجمالي التقييمات: <b class="num" id="reviews-total">0</b></span>
             </div>
           </div>
+          <div class="score-breakdown" id="score-breakdown" hidden>
+            <span>المعاملة والأسلوب: <b class="num" id="avg-treatment">—</b></span>
+            <span>خدمة العملاء والتواصل: <b class="num" id="avg-service">—</b></span>
+            <span>جودة الخامة والتفاصيل: <b class="num" id="avg-quality">—</b></span>
+          </div>
         </div>
 
         <div class="reviews-layout">
           <form class="review-form" id="review-form" novalidate>
-            <h3>أضف تقييمك وكلمتك الحلوة</h3>
-            <p>رأيك يهمنا، ويصل فوراً لإدارة المتجر على واتساب.</p>
+            <h3>قيّم تجربتك مع رؤوف ستور</h3>
+            <p>قيّم المعاملة وخدمة العملاء والتواصل، وتقييمك يصلنا فوراً على واتساب.</p>
+
             <div class="field" id="rating-field">
-              <span class="label" id="rating-label">تقييمك بالنجوم <span class="req">*</span></span>
+              <span class="label" id="rating-label">التقييم العام <span class="req">*</span></span>
               <div class="star-input" role="radiogroup" aria-labelledby="rating-label">
                 <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 نجوم">★<span class="sr-only">5 نجوم</span></label>
                 <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 نجوم">★<span class="sr-only">4 نجوم</span></label>
@@ -238,22 +272,75 @@
                 <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="نجمتان">★<span class="sr-only">نجمتان</span></label>
                 <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="نجمة واحدة">★<span class="sr-only">نجمة واحدة</span></label>
               </div>
-              <span class="err">اختر عدد النجوم من 1 إلى 5.</span>
+              <span class="err">اختر التقييم العام من 1 إلى 5 نجوم.</span>
             </div>
+
+            <div class="sub-ratings" aria-label="تقييم تفصيلي">
+              <div class="sub-rate-row">
+                <span class="label">المعاملة والأسلوب</span>
+                <div class="star-input">
+                  <input type="radio" name="treatmentRating" id="tr5" value="5"><label for="tr5" title="5">★</label>
+                  <input type="radio" name="treatmentRating" id="tr4" value="4"><label for="tr4" title="4">★</label>
+                  <input type="radio" name="treatmentRating" id="tr3" value="3"><label for="tr3" title="3">★</label>
+                  <input type="radio" name="treatmentRating" id="tr2" value="2"><label for="tr2" title="2">★</label>
+                  <input type="radio" name="treatmentRating" id="tr1" value="1"><label for="tr1" title="1">★</label>
+                </div>
+              </div>
+              <div class="sub-rate-row">
+                <span class="label">خدمة العملاء والتواصل</span>
+                <div class="star-input">
+                  <input type="radio" name="serviceRating" id="sv5" value="5"><label for="sv5" title="5">★</label>
+                  <input type="radio" name="serviceRating" id="sv4" value="4"><label for="sv4" title="4">★</label>
+                  <input type="radio" name="serviceRating" id="sv3" value="3"><label for="sv3" title="3">★</label>
+                  <input type="radio" name="serviceRating" id="sv2" value="2"><label for="sv2" title="2">★</label>
+                  <input type="radio" name="serviceRating" id="sv1" value="1"><label for="sv1" title="1">★</label>
+                </div>
+              </div>
+              <div class="sub-rate-row">
+                <span class="label">جودة الخامة والتفاصيل</span>
+                <div class="star-input">
+                  <input type="radio" name="qualityRating" id="ql5" value="5"><label for="ql5" title="5">★</label>
+                  <input type="radio" name="qualityRating" id="ql4" value="4"><label for="ql4" title="4">★</label>
+                  <input type="radio" name="qualityRating" id="ql3" value="3"><label for="ql3" title="3">★</label>
+                  <input type="radio" name="qualityRating" id="ql2" value="2"><label for="ql2" title="2">★</label>
+                  <input type="radio" name="qualityRating" id="ql1" value="1"><label for="ql1" title="1">★</label>
+                </div>
+              </div>
+            </div>
+
             <div class="field">
               <label for="rv-name">الاسم <span class="req">*</span></label>
               <input id="rv-name" name="name" type="text" maxlength="60" placeholder="مثال: أ. كريم عبد الرحمن" autocomplete="name">
               <span class="err">اكتب اسمك (حرفان على الأقل).</span>
             </div>
             <div class="field">
-              <label for="rv-comment">قول لنا كلمة حلوة <span class="req">*</span></label>
-              <textarea id="rv-comment" name="comment" maxlength="600" placeholder="شاركنا تجربتك مع خامة الخاتم والتعامل…"></textarea>
+              <label for="rv-comment">قول لنا رأيك في المعاملة والتواصل <span class="req">*</span></label>
+              <textarea id="rv-comment" name="comment" maxlength="600" placeholder="شاركنا تجربتك مع خدمة العملاء وسرعة الرد وخامة الخاتم…"></textarea>
               <span class="err">اكتب تعليقك (حرفان على الأقل).</span>
             </div>
             <button class="btn btn-navy btn-block" type="submit" id="review-submit"><span class="icon">send</span> إرسال التقييم</button>
           </form>
 
           <div class="reviews-list" id="reviews-list"></div>
+        </div>
+
+        <!-- شريط التواصل المباشر والداش بورد -->
+        <div class="contact-strip" id="direct-contact">
+          <div>
+            <h3>تواصل معنا مباشرة في أي وقت</h3>
+            <p>للاستفسار عن المقاسات أو تنفيذ نقش خاص أو متابعة طلبك — اتصل بنا مباشرة على <strong class="num store-phone" style="color:var(--gold-light)">01023403147</strong> أو راسلنا على واتساب.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="tel:+201023403147" class="btn btn-gold store-tel-link">
+              <span class="icon">call</span> اتصال مباشر: <span class="num store-phone">01023403147</span>
+            </a>
+            <a href="#" class="btn btn-wa store-wa-link" target="_blank" rel="noopener">
+              <span class="icon">chat</span> واتساب مباشر
+            </a>
+            <a href="admin.html" class="btn btn-ghost-light">
+              <span class="icon">dashboard</span> الداش بورد
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -271,20 +358,21 @@
           <p>متخصصون في خواتم الفضة الثقيلة 925 / 950 / 999 والذهب 18 / 21 / 24، وخواتم المهن بنقش حسب الطلب.</p>
         </div>
         <div>
-          <h4>تسوّق</h4>
+          <h4>أقسام العيارات</h4>
           <ul>
-            <li><a href="#catalog" data-nav-filter="gender:men,metal:silver">خواتم فضة رجالي</a></li>
-            <li><a href="#catalog" data-nav-filter="metal:gold">خواتم ذهب</a></li>
-            <li><a href="#catalog" data-nav-filter="gender:women">خواتم حريمي</a></li>
-            <li><a href="#professions">خواتم المهن</a></li>
+            <li><a href="#shelf-silver-925">خواتم فضة 925</a></li>
+            <li><a href="#shelf-silver-950">خواتم فضة 950</a></li>
+            <li><a href="#shelf-silver-999">خواتم فضة 999</a></li>
+            <li><a href="#shelf-gold-18">خواتم ذهب 18 / 21 / 24</a></li>
           </ul>
         </div>
         <div>
-          <h4>تواصل معنا</h4>
+          <h4>التواصل والداش بورد</h4>
           <ul>
+            <li><a href="tel:+201023403147" class="store-tel-link">اتصال مباشر: <span class="num store-phone">01023403147</span></a></li>
             <li><a href="#" class="store-wa-link" target="_blank" rel="noopener">واتساب الطلبات: <span class="num store-phone">01023403147</span></a></li>
-            <li><a href="#reviews">تقييمات العملاء</a></li>
-            <li><a href="admin.html">دخول لوحة تحكم المالك</a></li>
+            <li><a href="#reviews">تقييم المعاملة وخدمة العملاء</a></li>
+            <li><a href="admin.html">دخول لوحة التحكم (الداش بورد)</a></li>
           </ul>
         </div>
       </div>

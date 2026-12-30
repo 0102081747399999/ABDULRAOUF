@@ -153,12 +153,15 @@ export function buildOrderMessage(order) {
 }
 
 export function buildReviewMessage(r) {
-  return [
+  const lines = [
     "تقييم جديد في رؤوف ستور!",
-    `التقييم: ${r.rating} نجوم ⭐`,
-    `العميل: ${r.name}`,
-    `الرسالة: ${r.comment}`
-  ].join("\n");
+    `التقييم العام: ${r.rating} نجوم ⭐`
+  ];
+  if (r.treatmentRating) lines.push(`المعاملة والأسلوب: ${r.treatmentRating}/5`);
+  if (r.serviceRating) lines.push(`خدمة العملاء والتواصل: ${r.serviceRating}/5`);
+  if (r.qualityRating) lines.push(`جودة الخامة والتفاصيل: ${r.qualityRating}/5`);
+  lines.push(`العميل: ${r.name}`, `الرسالة: ${r.comment}`);
+  return lines.join("\n");
 }
 
 // ===== إشعارات صغيرة أسفل الشاشة =====
