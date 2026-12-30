@@ -123,19 +123,27 @@ async function startDashboard(user) {
   $("#set-whatsapp").value = state.settings.whatsapp || DEFAULT_WHATSAPP;
   $("#set-auto-approve").checked = state.settings.autoApproveReviews === true;
 
-  // الطلبات
+  // الطلبات (مع تنبيه فوري للمالك عند تسجيل أي طلب جديد على الموقع)
+  let ordersBooted = false;
+  const knownOrders = new Set();
   state.unsubs.push(onSnapshot(collection(db, "orders"), (snap) => {
+    const fresh = [];
+    snap.docs.forEach((d) => {
+      if (ordersBooted && !knownOrders.has(d.id)) fresh.push(d.data());
+      knownOrders.add(d.id);
+    });
+    ordersBooted = true;
     state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (b.orderNumber || 0) - (a.orderNumber || 0) || (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     renderStats();
     renderOrders();
+    fresh.forEach((o) => toast(`تم تسجيل طلب جديد #${o.orderNumber || ""} من ${o.customer?.name || "عميل"}!`));
   }, showPermWarning));
 
   // المنتجات
   state.unsubs.push(onSnapshot(collection(db, "products"), (snap) => {
     state.products = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999) || (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-    $("#seed-products-btn").hidden = state.products.length > 0;
     renderStats();
     renderProducts();
   }, showPermWarning));
@@ -211,6 +219,7 @@ function renderOrders() {
         <td data-label="رقم الطلب">
           <span class="order-no num">#${esc(o.orderNumber || "—")}</span>
           <small>${esc(formatDateTime(o.createdAt))}</small>
+          <small style="color:var(--gold-deep)">${o.orderChannel === "whatsapp" ? "الموقع + واتساب" : "مسجّل على الموقع"}</small>
         </td>
         <td data-label="بيانات العميل">
           <strong>${esc(o.customer?.name || "")}</strong>
@@ -438,7 +447,7 @@ async function saveProduct(e) {
 }
 
 async function seedDefaultProducts() {
-  if (!confirm("سيتم رفع الـ 8 خواتم الافتراضية إلى Firebase (لن يتم مسح منتجاتك الحالية). هل تريد المتابعة؟")) return;
+  if (!confirm(`سيتم رفع الـ ${DEFAULT_PRODUCTS.length} خاتم الافتراضيين إلى Firebase (لن يتم مسح منتجاتك الخاصة). هل تريد المتابعة؟`)) return;
   try {
     const batch = writeBatch(db);
     DEFAULT_PRODUCTS.forEach((p) => {

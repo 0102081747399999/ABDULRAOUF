@@ -6,7 +6,7 @@ import {
 import {
   DEFAULT_WHATSAPP, DEFAULT_PRODUCTS, KARATS, GENDERS, OCCASIONS, METALS, RING_SIZES,
   karatLabel, karatFull, money, esc, starsHTML, timeAgo, normalizeEgPhone, normalizeDigits,
-  toIntlPhone, waLink, buildOrderMessage, buildReviewMessage, toast
+  toIntlPhone, waLink, buildOrderMessage, buildInquiryMessage, buildReviewMessage, toast
 } from "./shared.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -20,6 +20,7 @@ const state = {
   reviews: [],
   reviewsShown: 6,
   filters: { gender: null, metal: null, karat: null, occasion: null, q: "" },
+  karatTab: "all",
   sort: "featured",
   cart: loadCart(),
   current: null,          // المنتج المفتوح في نافذة التفاصيل
@@ -97,11 +98,28 @@ function shelfHTML(metal, karatObj) {
 }
 
 function renderKaratSections() {
+  const silverGroup = $("#silver-group");
+  const goldGroup = $("#gold-group");
   const silverBox = $("#silver-shelves");
   const goldBox = $("#gold-shelves");
   if (!silverBox || !goldBox || !state.productsReady) return;
-  silverBox.innerHTML = KARATS.silver.map((k) => shelfHTML("silver", k)).join("");
-  goldBox.innerHTML = KARATS.gold.map((k) => shelfHTML("gold", k)).join("");
+
+  const silverOrdered = [...KARATS.silver].reverse(); // 999 ثم 950 ثم 925
+  const goldOrdered = [...KARATS.gold];               // 18 ثم 21 ثم 24
+
+  const tab = state.karatTab || "all";
+  const [tabMetal, tabKarat] = tab === "all" ? [null, null] : tab.split(":");
+
+  const sList = tab === "all" ? silverOrdered : (tabMetal === "silver" ? silverOrdered.filter((k) => k.v === tabKarat) : []);
+  const gList = tab === "all" ? goldOrdered : (tabMetal === "gold" ? goldOrdered.filter((k) => k.v === tabKarat) : []);
+
+  silverGroup.hidden = sList.length === 0;
+  goldGroup.hidden = gList.length === 0;
+  if (sList.length) silverBox.innerHTML = sList.map((k) => shelfHTML("silver", k)).join("");
+  if (gList.length) goldBox.innerHTML = gList.map((k) => shelfHTML("gold", k)).join("");
+
+  $$("#karat-tabs .karat-pill").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.karatTab === tab)));
 }
 
 function sortProducts(list) {
@@ -261,6 +279,8 @@ function openProduct(id) {
     <tr><th>إمكانية النقش</th><td>${p.engraving ? "متاح نقش اسم أو تاريخ" : "غير متاح لهذا التصميم"}</td></tr>`;
   $("#pm-size").innerHTML = sizeOptions();
   $("#pm-size-field").classList.remove("invalid");
+  const inq = $("#pm-wa-inquiry");
+  if (inq) inq.href = waLink(state.settings.whatsapp, buildInquiryMessage(p));
   openDialog("#product-dialog");
 }
 
@@ -416,15 +436,19 @@ function preOpenWindow() {
   return w;
 }
 
-async function submitOrder(e) {
-  e.preventDefault();
+async function submitOrder(e, mode = "site") {
+  if (e) e.preventDefault();
   const data = validateCheckout();
   if (!data) return;
 
-  const btn = $("#co-submit");
-  btn.disabled = true;
-  btn.innerHTML = `<span class="spinner"></span> جارٍ تأكيد الطلب…`;
-  const waWin = preOpenWindow();
+  const btnSite = $("#co-submit");
+  const btnWa = $("#co-submit-wa");
+  const activeBtn = mode === "whatsapp" ? btnWa : btnSite;
+  const origHTML = activeBtn.innerHTML;
+  btnSite.disabled = true;
+  if (btnWa) btnWa.disabled = true;
+  activeBtn.innerHTML = `<span class="spinner"></span> جارٍ تسجيل الطلب…`;
+  const waWin = mode === "whatsapp" ? preOpenWindow() : null;
 
   const items = state.checkout.items.map((it) => ({
     productId: String(it.productId), name: it.name, metal: it.metal, karat: String(it.karat),
@@ -434,7 +458,8 @@ async function submitOrder(e) {
   const order = {
     items, total,
     customer: { name: data.name, phone: data.phone, address: data.address },
-    notes: data.notes, status: "new"
+    notes: data.notes, status: "new",
+    orderChannel: mode
   };
 
   try {
@@ -455,9 +480,11 @@ async function submitOrder(e) {
     if (waWin && !waWin.closed) waWin.location.href = url;
     closeDialog("#checkout-dialog");
     showThanks({
-      title: "تم استلام طلبك بنجاح",
+      title: "تم تسجيل طلبك على الموقع بنجاح!",
       number: `#${orderNumber}`,
-      text: `شكراً يا ${data.name.split(" ")[0]}! هنتواصل معاك على ${data.phone} لتأكيد الطلب. لو واتساب ما فتحش تلقائياً، اضغط الزر علشان تبعت تفاصيل الطلب.`,
+      text: mode === "whatsapp"
+        ? `شكراً يا ${data.name.split(" ")[0]}! تم حفظ طلبك في النظام وتجهيز نسخة واتساب، وهنتواصل معاك على ${data.phone}.`
+        : `شكراً يا ${data.name.split(" ")[0]}! طلبك اتسجل تلقائياً في نظام رؤوف ستور وهنبدأ في تجهيزه والتواصل معاك على ${data.phone}.`,
       url, icon: "workspace_premium"
     });
   } catch (err) {
@@ -465,12 +492,13 @@ async function submitOrder(e) {
     if (waWin && !waWin.closed) waWin.close();
     const box = $("#co-error");
     box.textContent = navigator.onLine
-      ? "تعذر حفظ الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو تواصل معنا مباشرة على واتساب."
-      : "أنت غير متصل بالإنترنت. اتصل بالإنترنت ثم اضغط «تأكيد الطلب» مرة أخرى.";
+      ? "تعذر حفظ الطلب الآن. تأكد من الاتصال وحاول مرة أخرى، أو تواصل معنا من أسفل الموقع."
+      : "أنت غير متصل بالإنترنت. اتصل بالإنترنت ثم اضغط «تأكيد وتسجيل الطلب» مرة أخرى.";
     box.hidden = false;
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = `<span class="icon">check_circle</span> تأكيد الطلب`;
+    btnSite.disabled = false;
+    if (btnWa) btnWa.disabled = false;
+    activeBtn.innerHTML = origHTML;
   }
 }
 
@@ -575,7 +603,6 @@ async function submitReview(e) {
   const btn = $("#review-submit");
   btn.disabled = true;
   btn.innerHTML = `<span class="spinner"></span> جارٍ الإرسال…`;
-  const waWin = preOpenWindow();
   const approved = state.settings.autoApproveReviews === true;
 
   const payload = {
@@ -600,15 +627,13 @@ async function submitReview(e) {
     form.reset();
 
     const url = waLink(state.settings.whatsapp, buildReviewMessage({ name, rating, treatmentRating, serviceRating, qualityRating, comment }));
-    if (waWin && !waWin.closed) waWin.location.href = url;
     showThanks({
       title: "شكراً على تقييمك وكلمتك الحلوة!",
-      text: approved ? "تقييمك اتضاف وظهر في قسم التقييمات." : "تقييمك وصلنا واتضاف للعداد، وهيظهر للجميع بعد مراجعة المتجر.",
+      text: approved ? "تقييمك اتسجل وظهر في قسم التقييمات." : "تقييمك اتسجل في الموقع وهيظهر للجميع بعد مراجعة الإدارة.",
       url, icon: "favorite"
     });
   } catch (err) {
     console.error(err);
-    if (waWin && !waWin.closed) waWin.close();
     toast("تعذر إرسال التقييم الآن. حاول مرة أخرى بعد قليل.", "err");
   } finally {
     btn.disabled = false;
@@ -687,6 +712,18 @@ function bindEvents() {
   $$(".karat-opt").forEach((b) => b.addEventListener("click", () => {
     Object.assign(state.filters, { metal: null, karat: b.dataset.karat, occasion: null });
     syncChips(); renderProducts(); goToCatalog();
+  }));
+
+  // تبويبات أقسام العيارات
+  $("#karat-tabs")?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-karat-tab]");
+    if (!b) return;
+    state.karatTab = b.dataset.karatTab;
+    renderKaratSections();
+  });
+  $$("[data-jump-karat]").forEach((a) => a.addEventListener("click", () => {
+    state.karatTab = a.dataset.jumpKarat;
+    renderKaratSections();
   }));
 
   // كروت المنتجات في الكتالوج وفي أقسام العيارات
@@ -791,7 +828,8 @@ function bindEvents() {
   });
   $$("#checkout-form input, #checkout-form textarea").forEach((el) =>
     el.addEventListener("input", () => el.closest(".field")?.classList.remove("invalid")));
-  $("#checkout-form").addEventListener("submit", submitOrder);
+  $("#checkout-form").addEventListener("submit", (e) => submitOrder(e, "site"));
+  $("#co-submit-wa")?.addEventListener("click", () => submitOrder(null, "whatsapp"));
 
   // التقييمات
   $("#review-form").addEventListener("submit", submitReview);

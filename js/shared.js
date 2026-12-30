@@ -152,6 +152,16 @@ export function buildOrderMessage(order) {
   return lines.join("\n");
 }
 
+export function buildInquiryMessage(p) {
+  return [
+    "مرحباً رؤوف ستور، عندي استفسار عن هذا الخاتم:",
+    `الخاتم: ${p.name}`,
+    `العيار: ${karatLabel(p)}`,
+    `الوزن التقريبي: ${p.weight} جم`,
+    `السعر: ${Number(p.price).toLocaleString("en-US")} جنيه`
+  ].join("\n");
+}
+
 export function buildReviewMessage(r) {
   const lines = [
     "تقييم جديد في رؤوف ستور!",
@@ -182,62 +192,129 @@ export function toast(msg, type = "ok") {
   setTimeout(() => t.remove(), 4000);
 }
 
-// ===== التشكيلة الافتراضية (تظهر لحين إضافة منتجات من لوحة التحكم) =====
+// ===== التشكيلة الافتراضية الموسّعة (16 خاتم موزعين على كل العيارات) =====
 export const DEFAULT_PRODUCTS = [
+  // ---- فضة 999 (صافية) ----
   {
-    id: "rs-lawyer-scale", sort: 1, name: "خاتم الميزان الملكي للمحامين",
-    description: "خاتم فضة ثقيل بوجه مربع ونقش ميزان العدالة بارز ومطلي بالذهب، مع إمكانية حفر الاسم من الداخل.",
-    gender: "men", metal: "silver", karat: "925", weight: 18, price: 2650,
-    occasion: "lawyer", stone: "نقش الميزان مطلي ذهب", engraving: true, active: true,
-    images: ["assets/img/lawyer.jpg"]
+    id: "rs-onyx-arabesque", sort: 1, name: "خاتم الأونيكس والزخرف العربي",
+    description: "فضة صافية عيار 999 بزخارف عربية محفورة على الجانبين وحجر أونيكس أسود طبيعي فاخر.",
+    gender: "men", metal: "silver", karat: "999", weight: 22, price: 3450,
+    occasion: "gems", stone: "أونيكس أسود طبيعي", engraving: true, active: true,
+    images: ["assets/img/onyx.jpg"]
   },
   {
-    id: "rs-doctor-pulse", sort: 2, name: "خاتم الطبيب والنبض الذهبي",
-    description: "صياغة راقية بشعار الطب والسماعة ونبض القلب على وجه بيضاوي مصقول.",
+    id: "rs-aqeeq-red-999", sort: 2, name: "خاتم العقيق اليماني الأحمر الملكي",
+    description: "خاتم فضة صافية ثقيلة عيار 999 مرصع بحجر عقيق يماني أحمر طبيعي ونقوش عثمانية بارزة على الجوانب.",
+    gender: "men", metal: "silver", karat: "999", weight: 24, price: 3850,
+    occasion: "gems", stone: "عقيق يماني أحمر طبيعي", engraving: true, active: true,
+    images: ["assets/img/aqeeq_red.jpg"]
+  },
+  {
+    id: "rs-islamic-signet-999", sort: 3, name: "خاتم النقش العربي الثقيل",
+    description: "صياغة ثقيلة من الفضة الصافية عيار 999 بوجه مستطيل عريض وزخارف عربية هندسية محفورة بدقة عالية.",
+    gender: "men", metal: "silver", karat: "999", weight: 25, price: 3950,
+    occasion: "classic", stone: "نقش عربي بارز بدون فص", engraving: true, active: true,
+    images: ["assets/img/islamic_999.jpg"]
+  },
+  {
+    id: "rs-emerald-royal-999", sort: 4, name: "خاتم الزمرد الأخضر الملكي",
+    description: "خاتم فضة صافية 999 بحجر زمرد أخضر مستطيل مقطوع بعناية وتفاصيل تاج ملكي على الإطار.",
+    gender: "men", metal: "silver", karat: "999", weight: 21, price: 3700,
+    occasion: "gems", stone: "زمرد أخضر ملكي", engraving: true, active: true,
+    images: ["assets/img/emerald_999.jpg"]
+  },
+
+  // ---- فضة 950 (نقاء مرتفع) ----
+  {
+    id: "rs-doctor-pulse", sort: 5, name: "خاتم الطبيب والنبض الذهبي",
+    description: "صياغة راقية من الفضة عيار 950 بشعار الطب والسماعة ونبض القلب على وجه بيضاوي مصقول.",
     gender: "men", metal: "silver", karat: "950", weight: 15, price: 2850,
     occasion: "doctor", stone: "شعار الطب والسماعة", engraving: true, active: true,
     images: ["assets/img/doctor.jpg"]
   },
   {
-    id: "rs-football-shield", sort: 3, name: "خاتم درع الملاعب للرياضيين",
-    description: "خاتم البطولة بدرع رياضي وكرة قدم بتفاصيل مؤكسدة بارزة، يُنقش عليه رقم القميص أو السنة.",
+    id: "rs-sapphire-blue-950", sort: 6, name: "خاتم الياقوت الأزرق الفاخر",
+    description: "خاتم فضة ثقيل عيار 950 بحجر ياقوت أزرق ملكي محاط بحبيبات فضية دقيقة ونقش جانبي أنيق.",
+    gender: "men", metal: "silver", karat: "950", weight: 19, price: 3250,
+    occasion: "gems", stone: "ياقوت أزرق ملكي", engraving: true, active: true,
+    images: ["assets/img/sapphire_950.jpg"]
+  },
+  {
+    id: "rs-classic-signet-950", sort: 7, name: "خاتم الفضة الثقيل السادة",
+    description: "خاتم فضة عيار 950 بتصميم كلاسيك عريض بسطح مطفي وحواف لامعة، مثالي للبس اليومي ولحفر الأحرف.",
+    gender: "men", metal: "silver", karat: "950", weight: 17, price: 2700,
+    occasion: "classic", stone: "سادة مطفي × لامع", engraving: true, active: true,
+    images: ["assets/img/classic_silver_950.jpg"]
+  },
+
+  // ---- فضة 925 (إسترليني فاخر) ----
+  {
+    id: "rs-lawyer-scale", sort: 8, name: "خاتم الميزان الملكي للمحامين",
+    description: "خاتم فضة إسترليني ثقيل بوجه مربع ونقش ميزان العدالة بارز ومطلي بالذهب، مع إمكانية حفر الاسم من الداخل.",
+    gender: "men", metal: "silver", karat: "925", weight: 18, price: 2650,
+    occasion: "lawyer", stone: "نقش الميزان مطلي ذهب", engraving: true, active: true,
+    images: ["assets/img/lawyer.jpg"]
+  },
+  {
+    id: "rs-football-shield", sort: 9, name: "خاتم درع الملاعب للرياضيين",
+    description: "خاتم البطولة من الفضة 925 بدرع رياضي وكرة قدم بتفاصيل مؤكسدة بارزة، يُنقش عليه رقم القميص أو السنة.",
     gender: "men", metal: "silver", karat: "925", weight: 19, price: 2400,
     occasion: "football", stone: "درع وكرة قدم مؤكسدة", engraving: true, active: true,
     images: ["assets/img/football.jpg"]
   },
   {
-    id: "rs-onyx-arabesque", sort: 4, name: "خاتم الأونيكس والزخرف العربي",
-    description: "فضة صافية بزخارف عربية محفورة على الجانبين وحجر أونيكس أسود طبيعي.",
-    gender: "men", metal: "silver", karat: "999", weight: 22, price: 3450,
-    occasion: "gems", stone: "أونيكس أسود طبيعي", engraving: false, active: true,
-    images: ["assets/img/onyx.jpg"]
-  },
-  {
-    id: "rs-turquoise-royal", sort: 5, name: "خاتم الفيروز النيشابوري الملكي",
-    description: "خاتم فضة ثقيل بحجر فيروز نيشابوري طبيعي ونقوش يدوية دقيقة حول الفص.",
+    id: "rs-turquoise-royal", sort: 10, name: "خاتم الفيروز النيشابوري الملكي",
+    description: "خاتم فضة 925 ثقيل بحجر فيروز نيشابوري طبيعي ونقوش يدوية دقيقة حول الفص.",
     gender: "men", metal: "silver", karat: "925", weight: 20, price: 3100,
-    occasion: "gems", stone: "فيروز طبيعي أصلي", engraving: false, active: true,
+    occasion: "gems", stone: "فيروز نيشابوري طبيعي", engraving: false, active: true,
     images: ["assets/img/turquoise.jpg"]
   },
   {
-    id: "rs-gold-classic-21", sort: 6, name: "خاتم السيادة الكلاسيك السادة",
-    description: "خاتم ذهب سادة بوجه مربع مصقول، مدموغ ويُسلَّم بفاتورة توضح الوزن بالجرام.",
+    id: "rs-women-pearl-925", sort: 11, name: "خاتم اللؤلؤ والزركون الحريمي",
+    description: "خاتم حريمي رقيق من الفضة الإسترليني عيار 925 بلؤلؤة طبيعية ناصعة محاطة بفصوص زركون لامعة.",
+    gender: "women", metal: "silver", karat: "925", weight: 6.5, price: 1450,
+    occasion: "gems", stone: "لؤلؤ طبيعي وزركون", engraving: false, active: true,
+    images: ["assets/img/women_silver_925.jpg"]
+  },
+
+  // ---- ذهب عيار 18 ----
+  {
+    id: "rs-women-solitaire-18", sort: 12, name: "خاتم سوليتير النعومة الحريمي",
+    description: "خاتم ذهب عيار 18 بتصميم مفرغ ناعم وفص زركون نمساوي لامع بفاتورة رسمية.",
+    gender: "women", metal: "gold", karat: "18", weight: 4.8, price: 16200,
+    occasion: "classic", stone: "فص زركون نمساوي", engraving: false, active: true,
+    images: ["assets/img/solitaire.jpg"]
+  },
+  {
+    id: "rs-gold-modern-18", sort: 13, name: "خاتم الذهب العصري الرجالي",
+    description: "خاتم ذهب عيار 18 بتصميم هندسي ثماني الأضلاع ولمسة مطفية أنيقة في المنتصف.",
+    gender: "men", metal: "gold", karat: "18", weight: 8.5, price: 28900,
+    occasion: "classic", stone: "صياغة عصرية ثمانية", engraving: true, active: true,
+    images: ["assets/img/gold18_men.jpg"]
+  },
+
+  // ---- ذهب عيار 21 ----
+  {
+    id: "rs-gold-classic-21", sort: 14, name: "خاتم السيادة الكلاسيك السادة",
+    description: "خاتم ذهب عيار 21 سادة بوجه مربع مصقول، مدموغ ويُسلَّم بفاتورة توضح الوزن بالجرام.",
     gender: "men", metal: "gold", karat: "21", weight: 11.5, price: 44850,
     occasion: "classic", stone: "صياغة سادة مصقولة", engraving: true, active: true,
     images: ["assets/img/gold21.jpg"]
   },
   {
-    id: "rs-gold-heavy-24", sort: 7, name: "خاتم الفخامة الإيطالي الثقيل",
-    description: "ذهب عيار 24 صافٍ بصياغة إيطالية ثقيلة ولمعة مرآة.",
+    id: "rs-gold-floral-21", sort: 15, name: "خاتم الوردة الذهبية الحريمي",
+    description: "خاتم حريمي من الذهب المصري عيار 21 بتصميم وردة مفرّغة بارزة ولمعة فائقة.",
+    gender: "women", metal: "gold", karat: "21", weight: 6.2, price: 24600,
+    occasion: "classic", stone: "نقش وردة ذهبية", engraving: false, active: true,
+    images: ["assets/img/gold21_women.jpg"]
+  },
+
+  // ---- ذهب عيار 24 ----
+  {
+    id: "rs-gold-heavy-24", sort: 16, name: "خاتم الفخامة الإيطالي الثقيل",
+    description: "ذهب عيار 24 صافٍ بصياغة إيطالية ثقيلة ولمعة مرآة، مع فاتورة معتمدة بالوزن.",
     gender: "men", metal: "gold", karat: "24", weight: 14, price: 62300,
     occasion: "classic", stone: "صياغة ملكية صافية", engraving: true, active: true,
     images: ["assets/img/gold24.jpg"]
-  },
-  {
-    id: "rs-women-solitaire-18", sort: 8, name: "خاتم سوليتير النعومة الحريمي",
-    description: "خاتم ذهب عيار 18 بتصميم مفرغ ناعم وفص زركون نمساوي لامع.",
-    gender: "women", metal: "gold", karat: "18", weight: 4.8, price: 16200,
-    occasion: "classic", stone: "فص زركون نمساوي", engraving: false, active: true,
-    images: ["assets/img/solitaire.jpg"]
   }
 ];
